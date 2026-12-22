@@ -41,7 +41,7 @@ for (const file of htmlFiles) {
   $('[href], [src]').each((_, element) => {
     const value = $(element).attr('href') ?? $(element).attr('src');
     if (!value || /^(https?:|mailto:|tel:|data:|#|javascript:)/.test(value)) return;
-    const pathname = new URL(value, 'https://www.aeroclubmaritime.com').pathname;
+    const pathname = new URL(value, 'https://gatas-wiki.invalid').pathname;
     if (!existsForUrl(pathname)) {
       const references = missing.get(pathname) ?? [];
       references.push(path.relative(dist, file));

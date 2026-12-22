@@ -11,8 +11,8 @@ const withBase = (value) => `${basePrefix}${value}`;
 const normalizePublicPath = (value) => {
   if (!value || typeof value !== 'string') return '';
   if (/^(?:data:|mailto:|tel:|#|javascript:)/i.test(value)) return '';
-  const url = new URL(value, 'https://www.aeroclubmaritime.com');
-  if (url.origin !== 'https://www.aeroclubmaritime.com') return '';
+  const url = new URL(value, 'https://gatas-wiki.invalid');
+  if (url.origin !== 'https://gatas-wiki.invalid') return '';
   try {
     const decoded = decodeURIComponent(url.pathname);
     return basePrefix && decoded.startsWith(`${basePrefix}/`)

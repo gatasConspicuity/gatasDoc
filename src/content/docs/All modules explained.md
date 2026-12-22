@@ -1,63 +1,79 @@
-# GATAS PULSE Modules
+# GATAS modules
 
-GATAS conspicuity is built around a module structure, and each module performs a specific task.
-From the web interface some modules can be configured, can be monitored and can be enabled or disabled.
+GATAS firmware is split into modules for networking, GPS, radio protocols,
+traffic processing, and EFB output. Open **Modules** in the web interface to
+see which modules are running and which can be configured, enabled, or disabled.
 
-- 👀 -> Monitoring of a module
-- 🛠️ -> Configuration of a module
-- Ⓧ -> Enable/Disable modules
+Most users only need to configure modules for hardware or features they use.
+Keep the standard modules enabled unless a guide for your hardware says
+otherwise. Some modules depend on others; the notes below call out common pairs.
 
-### About monitoring
+## Network and GATAS Connect
 
-Each module provides monitoring of various variables. If the variable ends with 'Err' then an error occured, something
-that was not expected as they should stay at zero.
-However, low values of *Err variables is accepted, all errors are carefully handled, retried etc. It does not mean the
-system is in error, just that it happened and it was noticed, and processing continued.
+| Module | What it does | When to use it |
+| --- | --- | --- |
+| `WifiService` | Connects to saved Wi-Fi networks and provides a fallback access point. | Used for Wi-Fi and the web interface. Add your hotspot or router under **Client Configuration**. |
+| `Webserver` | Hosts the GATAS configuration interface. | Needed to configure GATAS through a browser. |
+| `Bluetooth` | Provides Bluetooth connectivity for supported GATAS data and app connections. | Keep enabled when using GATAS Connect or Bluetooth EFB output. |
+| `GatasConnect` | Handles GATAS Connect messages. | Enable for the GATAS Connect server or companion app route. |
+| `GatasConnectUDP` | Sends and receives GATAS Connect messages over UDP. | Enable only for a direct server connection over Wi-Fi. |
 
-### Decide if a modules can be enabled or disabled
+See [First-time setup](/first-time-setup/) and
+[GATAS Connect module](/gatas-connect/) for setup details.
 
-All modules can be by default be enabled. When enabled, they don't consume (or hardly consume) any resources from the
-system, except some memory.
-The following modules can stay disabled unless you really need them, when you need them you know :)
+## GPS and aircraft tracking
 
-* ADSBDecoder
-* AirConnect
-* [Bmp280](/bmp280/)
-* Dump1090Client
-* GatasConnectUDP — only required when GATAS connects directly to the GATAS server over Wi-Fi
-* StaticGPS — only for a fixed-position installation without GPS hardware
+| Module | What it does | When to use it |
+| --- | --- | --- |
+| `GpsDecoder` | Parses GPS data and publishes ownship position and timing. | Required for GPS-based position. |
+| `L76B` | Supports the Waveshare L76B GPS module used in GATAS Pulse. | Enable for a Pulse build with this GPS. |
+| `UbloxM8N` | Supports the u-blox M8N GPS module. | Enable for hardware using this GPS. Do not enable both GPS hardware modules unless your build is designed for it. |
+| `StaticGPS` | Supplies a configured fixed position for a stationary installation. | Use only when the device has no GPS receiver and is installed at a fixed location. |
+| `AircraftTracker` | Tracks received aircraft and maintains their reported positions. | Core traffic processing. Its configuration includes optional DDB lookups and display settings. |
+| `PicoRtc` | Maintains device timing used by GPS and radio scheduling. | Core timing module. |
 
-> **Info**
->
-> The below information is provided to help you understand how the system works, it is not required to know the below by heart, in the Setup instructions it's explained what you have to do. Don't be alarmed, I kept this at a minimal.
-  
-## Modules
+## Radio protocols
 
-| Name                 | Function                                                                                             | Usage                                                                                                                             | Configuration                                                                                                                                                                                       | Monitoring                                      |
-| :------------------- | :--------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------- |
-| **ADSBDecoder**      | ADS-B decoder module for decoding of ADS-B strings in the form of `*A0001718801C7B30A004DFD5B1CA;`.  | Only enable if other modules like Dump1090 will inject ADSB strings. `gatasConnect` will not use ADSB strings.                    | **Enabled**: Enable/Disable.<br>**filterAbove**: Filter aircraft above own altitude.<br>**filterBelow**: Filter aircraft below own altitude.<br>_Note: Avoid large ranges for irrelevant aircraft._ | ❌                                               |
-| **ADSL**             | Enable encoding/decoding of ADS-L frames.                                                            | Usually keep enabled. Transmission depends on aircraft configuration.                                                             | N/A                                                                                                                                                                                                 | ✅                                               |
-| **AirConnect**       | Provides NMEA sentences to connected devices over TCP.                                               | Enable for EFB NMEA over TCP. Password ignored, all requests allowed.                                                             | N/A                                                                                                                                                                                                 | ❌                                               |
-| **AircraftTracker**  | Caching and scheduling of tracked aircraft via radio/online.                                         | Mandatory.                                                                                                                        | **DDB**: Enable to use DDB for aircraft without callsigns.                                                                                                                                          | ✅                                               |
-| **Bluetooth**        | BLE connectivity (older RFComm WIP). Sends NMEA over Bluetooth.                                      | Must stay enabled.                                                                                                                | **Device name**: Bluetooth advertisement name.                                                                                                                                                      | ✅                                               |
-| **Bmp280**           | Reads an optional BMP280 or BME280 sensor and provides barometric pressure for ownship altitude. See [Add a BMP280 pressure sensor](/bmp280/). | Enable when a supported pressure sensor is installed; otherwise it can stay disabled. | **Compensation**: Pressure offset in pascals; `100` equals 1 hPa. | ✅ |
-| **Config**           | Handles storing and retrieving configuration data.                                                   | Must stay enabled.                                                                                                                | N/A                                                                                                                                                                                                 | ✅                                               |
-| **DataPort**         | Generates NMEA messages, PFLAA, forwards GPS to end devices.                                         | Must stay enabled.                                                                                                                | N/A                                                                                                                                                                                                 | ✅                                               |
-| **Dump1090Client**   | Connects to Dump1090 server for ADS-B data.                                                          | Enable if Dump1090 server running. also enable ADSBDecoder.<br>_Note: Resource consuming, not advised for normal operation._      | **IP**: Server IP.<br>**Port**: Server Port.                                                                                                                                                        | ❌                                               |
-| **Fanet**            | Send/receive FANET dataframes.                                                                       | Use when flying in FANET areas.                                                                                                   | N/A                                                                                                                                                                                                 | ❌                                               |
-| **Flarm**            | Encoding/decoding of FLARM frames.                                                                   | Usually enabled. Transmission depends on aircraft config.                                                                         | N/A                                                                                                                                                                                                 | ✅                                               |
-| **GDLoverUDP**       | Transmission of GDL data over UDP.                                                                   | Requires `Gdl90Service`.                                                                                                          | **Ports**: Up to 2 ports (default 4000).<br>**IP/PORT**: For external Gdl90Service traffic.<br>_Note: Supports ForeFlight extended spec._                                                           | ✅                                               |
-| **GatasConnect**     | Creates and processes GATAS Connect protocol messages, then routes them through the available transport. | Keep enabled when using GATAS Connect through either direct UDP or the Bluetooth Companion route.                               | **Pin Code**: `0` disables PIN lookup, otherwise use `1000`–`999999`.<br>**GDL90 Bridge**: Forward GDL90 traffic to GATAS Companion over Bluetooth.                                                  | ✅                                               |
-| **GatasConnectUDP**  | Sends and receives GATAS Connect protocol messages over UDP.                                         | Enable when GATAS connects directly to the GATAS server through Wi-Fi or a mobile hotspot. It can stay disabled when using only the Bluetooth Companion route. | **Server**: Hostname or IP address of the GATAS Connect service. Default: `gatas.vantwisk.nl`.                                                                                                     | ✅<br>Packets and bytes sent/received, connection state, allocation errors, and send failures. |
-| **Gdl90Service**     | Generating GDL90 frames (ForeFlight Extended supported).                                             | Must be enabled for `GDLoverUDP`.                                                                                                 | N/A                                                                                                                                                                                                 | ✅                                               |
-| **GpsDecoder**       | Decodes GPS NMEA, provides location/timing (PPS).                                                    | Mandatory.                                                                                                                        | N/A                                                                                                                                                                                                 | ✅<br>_Ideal: gpsFixType=DGPS, gpsRatePerSec=2._ |
-| **L76B / UbloxM8N**  | Enables GPS module (L76B or UbloxM8N) for navigation.                                                | Must be enabled for GPS.<br>Only one active (Pulse=L76B, Full=UbloxM8N).                                                          | **Soft PPS**: **IMPORTANT**: Only use if PPS pin NOT soldered. HIGHLY recommended to use PPS.                                                                                                       | ✅                                               |
-| **Ogn1**             | Encoding/decoding of OGN radio frames.                                                               | Usually enabled. Transmission depends on aircraft config.                                                                         | N/A                                                                                                                                                                                                 | ✅                                               |
-| **PicoRtc**          | Sets/monitors internal timing based on PPS and EPOCH times.                                          | Mandatory.                                                                                                                        | N/A                                                                                                                                                                                                 | ✅                                               |
-| **RadioTunerRx**     | Timings for reception of RADIO frames.                                                               | Must be enabled to receive radio frames.                                                                                          | N/A                                                                                                                                                                                                 | ✅                                               |
-| **RadioTunerTx**     | Timings for transmission of RADIO frames.                                                            | Must be enabled to transmit radio frames.                                                                                         | N/A                                                                                                                                                                                                 | ✅                                               |
-| **RxDataFrameQueue** | Offloads transceiver modules, handles dataframe reception.                                           | Must be enabled to receive radio frames.                                                                                          | N/A                                                                                                                                                                                                 | ✅                                               |
-| **Sx1262_X**         | Radio Hardware module for radioframes.                                                               | [Usage info]                                                                                                                      | **txEnabled**: Enable/Disable transmission (leave enabled unless dev). Receptions stay enabled.                                                                                                     | ✅                                               |
-| **StaticGPS**        | Generates a configured fixed ownship position at zero speed with a north track and sends NMEA data twice per second. It synchronizes UTC time over the network; no GPS hardware is required. | Disabled by default. Enable only for a fixed-position installation, instead of `L76B` or `UbloxM8N`. Keep `GpsDecoder` enabled. A valid fix is advertised only after network time has been synchronized. | **Latitude/Longitude**: Decimal degrees.<br>**Altitude MSL**: Metres above mean sea level.<br>**Time server**: NTP hostname; default `time.cloudflare.com`. | ✅<br>Position, geoid separation, NTP status and synchronization/error counters. |
-| **Webserver**        | Webserver and webinterface access.                                                                   | Must be enabled for webinterface.                                                                                                 | N/A                                                                                                                                                                                                 | ✅                                               |
-| **WifiService**      | WiFi Client/AP mode setup/management. Re-scans if dropped. AP only if no client connection possible. | Enabled by default.                                                                                                               | **SSID/Password Client**: Multiple configurations.<br>**SSID/Password AP**: Access Point config.                                                                                                    | ✅                                               |
+| Module | What it does |
+| --- | --- |
+| `Ogn1` | Sends and receives OGN frames. |
+| `Flarm` | Sends and receives FLARM frames. |
+| `ADSL` | Sends and receives ADS-L frames. Groundstation mode can relay nearby traffic over ADS-L O-Band. |
+| `Fanet` | Sends and receives FANET frames when supported by the installed radio hardware and configuration. |
+| `Sx1262_X` and `Lr2021_X` | Control the corresponding radio hardware. Available instances depend on the hardware profile. |
+| `RadioTunerRx` and `RadioTunerTx` | Schedule radio reception and transmission. |
+| `RxDataFrameQueue` | Queues received radio frames for processing. |
+
+Protocol availability and transmission depend on the radio hardware, firmware
+configuration, and local regulations. See the [Pulse builder's guide](/pulse-builder-guide/)
+for the single-radio build.
+
+## EFB and external traffic input
+
+| Module | What it does | Dependency or note |
+| --- | --- | --- |
+| `DataPort` | Produces NMEA data for compatible clients. | Used by Bluetooth and `AirConnect`. |
+| `AirConnect` | Sends NMEA data over TCP. | Listens on port `2000`. |
+| `Gdl90Service` | Builds GDL90 traffic messages. | Enable with `GDLoverUDP` for network output. |
+| `GDLoverUDP` | Sends GDL90 messages over UDP. | ForeFlight clients can be discovered automatically; other clients may need a configured address. |
+| `SerialADSB` | Receives ADS-B messages from supported serial hardware. | Requires `ADSBDecoder`. |
+| `Dump1090Client` | Receives ADS-B messages from a Dump1090 service. | Requires `ADSBDecoder` and a reachable Dump1090 server. |
+| `ADSBDecoder` | Decodes ADS-B messages supplied by an input module. | Enable when using a supported ADS-B input source. |
+
+For network EFB output, configure the destination in **GDLoverUDP** if it is
+not discovered automatically. See [First-time setup](/first-time-setup/) for
+the connection choices.
+
+## Pressure sensors
+
+| Module | What it does | When to use it |
+| --- | --- | --- |
+| `Bmp280` | Reads pressure from a BMP280 sensor. | Enable when a supported BMP280 is installed. See [Connect a BMP280](/bmp280/). |
+| `Bmp580` | Reads pressure from a BMP580 sensor over I²C. | Enable only when a supported BMP580 is installed. |
+
+## Reading module status
+
+Use a module's **Monitor** action to inspect its current status and available
+counters. A nonzero error counter means the module recorded an error event; it
+does not by itself show whether the device is currently working. Check the
+module's live status and the affected data path before drawing a conclusion.

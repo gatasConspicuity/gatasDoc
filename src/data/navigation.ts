@@ -12,7 +12,7 @@ export const docs: DocPage[] = [
     source: 'index.md',
     slug: '',
     title: 'GATAS overview',
-    description: 'Meet the GATAS multi-protocol conspicuity device for General Aviation.',
+    description: 'Learn about GATAS hardware, firmware, radio traffic, pressure altitude and the free Android and iPhone app.',
     section: 'Start here',
     order: 1,
   },
@@ -51,18 +51,26 @@ export const docs: DocPage[] = [
   {
     source: 'BMP280.md',
     slug: 'bmp280',
-    title: 'Add a BMP280',
-    description: 'Wire, configure and calibrate a BMP280 pressure sensor on GATAS Pulse.',
+    title: 'Connect a BMP280',
+    description: 'Connect an SPI BMP280 pressure sensor to GATAS Pulse.',
     section: 'Build & configure',
     order: 6,
   },
   {
     source: 'gatas-Connect.md',
     slug: 'gatas-connect',
-    title: 'GATAS Connect',
-    description: 'Add internet-sourced ADS-B and MLAT traffic to your GATAS device.',
+    title: 'GATAS Connect module',
+    description: 'Configure the GATAS firmware module for internet-sourced traffic.',
     section: 'Build & configure',
     order: 7,
+  },
+  {
+    source: 'gatas-Connect-App.md',
+    slug: 'gatas-connect-app',
+    title: 'GATAS Connect app',
+    description: 'Use the GATAS Connect mobile app with GATAS and your EFB.',
+    section: 'Build & configure',
+    order: 8,
   },
   {
     source: 'All modules explained.md',
@@ -70,7 +78,7 @@ export const docs: DocPage[] = [
     title: 'All modules',
     description: 'Understand every GATAS service, configuration option and dependency.',
     section: 'Reference',
-    order: 8,
+    order: 9,
   },
   {
     source: 'FAQ.md',
@@ -78,7 +86,7 @@ export const docs: DocPage[] = [
     title: 'Frequently asked questions',
     description: 'Answers about Wi-Fi, GPS, LED patterns, DDB and EFB connectivity.',
     section: 'Reference',
-    order: 9,
+    order: 10,
   },
   {
     source: 'For-Developers.md',
@@ -86,7 +94,7 @@ export const docs: DocPage[] = [
     title: 'For developers',
     description: 'Build, debug and modify the GATAS firmware and development environment.',
     section: 'Reference',
-    order: 10,
+    order: 11,
   },
   {
     source: 'License.md',
@@ -94,7 +102,7 @@ export const docs: DocPage[] = [
     title: 'License',
     description: 'Review the software license that applies to the GATAS project.',
     section: 'Reference',
-    order: 11,
+    order: 12,
   },
 ];
 

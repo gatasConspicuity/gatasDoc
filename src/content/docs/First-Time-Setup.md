@@ -1,198 +1,112 @@
-# GATAS PULSE Builder's Guide
+# First-time setup
 
-This guide provides step-by-step instructions for setting up GATAS.
+Use this guide to connect GATAS to a network, choose how your electronic flight
+bag (EFB) receives data, and optionally configure a fixed groundstation. It is a
+how-to guide for a GATAS device with firmware installed.
 
-> **Tip**
->
-> It's highly recommended to also have the status Led connected, it will give you install feedback on some of the basic state of GATAS.
->
-## Use case 1: You want to receive additional traffic data via gatas Connect, you have your EFB running on your phone
+If you have not installed firmware yet, follow [Install firmware](/firmware-install/).
 
+## Choose a network setup
 
-```mermaid
-flowchart TB
-    GATAS -->|📶 Wi-Fi| HOTSPOT
-    HOTSPOT -->|🌐 Cellular Data| GatasConnect
+| Setup | How GATAS connects | EFB connection | GATAS internet access |
+| --- | --- | --- | --- |
+| Phone hotspot | GATAS joins the phone's hotspot | GATAS Connect app over Bluetooth, or an EFB connection supported by your setup | Yes, while the hotspot has internet |
+| Mobile router | GATAS joins the router's Wi-Fi | EFB and phone can use the router; GATAS Connect app can also connect over Bluetooth | Yes, while the router has internet |
+| GATAS access point | Phone or EFB joins the GATAS Wi-Fi network | Connect an EFB using a supported GATAS data connection | No direct internet route through the access point; the app can relay traffic over Bluetooth |
 
-    GATAS --> |BLE| IPAD
-    GATAS <--> |📡 868Mhz| Radio[fa:fa-tower-broadcast FLARM/OGN/ADSL ]
+For in-flight use, a phone hotspot is a simple choice when the phone can also
+run [GATAS Connect](/gatas-connect-app/). Use a mobile router when the phone,
+EFB, and GATAS should share one Wi-Fi network. The GATAS access point is useful
+for a local connection when no other Wi-Fi network is available.
 
+## Open the GATAS web interface
 
-    GatasConnect[fa:fa-server GATAS Connect]
-    GatasConnect@{ shape: procs }
-
-    GATAS[fa:fa-microchip GATAS]
-    GATAS@{ shape: rounded}
-
-    Radio[fa:fa-tower-broadcast FLARM/OGN/ADSL]
-    Radio@{ shape: cloud }
-    IPAD[fa:fa-tablet-screen-button iPad / EFB<br />SkyDemon ]
-    IPAD@{ shape: card }
-```
-
-### Setup
-
-1) In GATAS under WIFI Service add your mobile phone's hotspot under *Client Configuration*.
-
-![WIFI Configuration](/images/First-Time-Setup/image-2.png)
-
-> **Tip**
->
-> In Additional to my phone's hotspot I also add my WIFI Network at home so I can configure GATAS on my webbrowser on my computer. Since GATAS will try connect to any available network in the list. Once a connect drops, it will try other networks seemlessly. When I just drive away from home, it will connect to my hotspot.
->
-2) Enable gatasConnect module
-
-![alt text](/images/First-Time-Setup/image-1.png)
-
-3) Configure gatas Connect with a pincode. 
-![alt text](/images/First-Time-Setup/image.png)
-
-> **Note**
->
-> **iPhone Limitations**
-> iPhones use connection isolation when used as a hotspot this means that unfortunately we cannot provide GDL90 data to an other device connected to the hotspot.
-> However, if the other device supports Bluetooth BLE, you can use that to provide NMEA data to your EFB, SkyDemon allows you to do this.
->
->
-## Use case 2: GATAS used as hotspot, mobile phone connects to GATAS
-
-```mermaid
-flowchart TB
-    HOTSPOT --> |📶 Wi-Fi| GATAS
-
-    IPAD --> |WIFI| GATAS
-    GATAS <--> |📡 868Mhz| Radio[fa:fa-tower-broadcast FLARM/OGN/ADSL ]
-
-    HOTSPOT[fa:fa-mobile-screen-button Mobile Phone Hotspot<br />SkyDemon/ForeFlight/EasyVFR]
-    HOTSPOT@{ shape: card}
-
-    GATAS[fa:fa-microchip GATAS]
-    GATAS@{ shape: rounded}
-
-    Radio[fa:fa-tower-broadcast FLARM/OGN/ADSL]
-    Radio@{ shape: cloud }
-    IPAD[fa:fa-tablet-screen-button iPad / EFB<br />SkyDemon/ForeFlight/EasyVFR ]
-    IPAD@{ shape: card }
-```
-
-1) Keep the GATAS Access Point with default SSID or configure a new name and password.
-
-![GATAS In Access Point Mode](/images/First-Time-Setup/image-3.png)
+1. Power on GATAS. If it cannot join a configured Wi-Fi network, it starts its
+   own access point.
+2. Connect your phone, tablet, or computer to the GATAS Wi-Fi network. With the
+   default configuration, its name is `GATAS` and its password is
+   `12345678`. If these values have been changed, use the configured values.
+3. Open `http://192.168.1.1` in a browser. When GATAS is connected to your
+   regular network, you can also try `http://gatas.local`.
 
 > **Warning**
 >
-> **No Internet ADS-B**
-> In this situation GATAS will not provide any internet traffic data for MLAT and ADSB-OUT
->
-## Use case 3: Mobile router used as hotspot, GATAS connects to hotspot, Mobile Phone connects to hotspot.
+> The GATAS access point provides a local connection and does not route internet
+> traffic. Set a private password in **WifiService** if you keep this access
+> point available.
 
-```mermaid
-flowchart TD
-    MobileRouter --> GatasConnect
-    GATAS <-->|📶 Wi-Fi| MobileRouter
-    PHONE -->|🌐 Cellular Data| MobileRouter
+## Connect GATAS to Wi-Fi
 
-    IPAD --> |BLE| GATAS
-    IPAD2 --> |WIFI| MobileRouter
-    GATAS <--> |📡 868Mhz| Radio[fa:fa-tower-broadcast FLARM/OGN/ADSL ]
+1. In the web interface, open **Modules** and choose **Configure** for
+   **WifiService**.
+2. Under **Client Configuration**, enter the Wi-Fi name (SSID) and password for
+   the network GATAS should join. You can save more than one network, for
+   example a home network and a phone hotspot.
+3. Save the WifiService settings. GATAS tries the configured client networks
+   and starts its access point when it cannot connect to any of them.
 
-    MobileRouter@{ shape: card}
+For a phone hotspot, make sure it provides 2.4 GHz Wi-Fi. On iPhone, enable
+**Maximize Compatibility**. Keep the hotspot settings page open while GATAS
+tries to connect if the phone does not accept the connection automatically.
 
-    PHONE[fa:fa-mobile-screen-button Phone<br />SkyDemon/ForeFlight/EasyVFR]
-    PHONE@{ shape: card}
+## Enable GATAS Connect traffic
 
-    GATAS[fa:fa-microchip GATAS]
-    GATAS@{ shape: rounded}
+GATAS Connect can receive additional traffic over the internet. GATAS needs an
+internet connection for its direct UDP route. The companion app can also relay
+traffic over Bluetooth while the phone itself has internet access.
 
-    Radio[fa:fa-tower-broadcast FLARM/OGN/ADSL]
-    Radio@{ shape: cloud }
-    IPAD[fa:fa-tablet-screen-button iPad<br />EFB<br />SkyDemon ]
-    IPAD@{ shape: card }
-    IPAD2[fa:fa-tablet-screen-button iPad<br />EFB<br />SkyDemon ]
-    IPAD2@{ shape: card }
-```
+1. In **Modules**, enable **GatasConnect** if it is not already enabled.
+2. To use the direct UDP route, also enable **GatasConnectUDP**. This route
+   requires GATAS to be connected to an internet-enabled Wi-Fi network.
+3. Open **Configure** for **GatasConnect** only if you want to set a PIN for
+   the GATAS Connect aircraft-selection website. A PIN is optional; the default
+   value `0` disables PIN lookup.
+4. If using the companion app, pair it with GATAS over Bluetooth. See
+   [GATAS Connect app setup](/gatas-connect-app/).
 
-Setup is exactly as in **Use case 1**
+![GatasConnect enabled in the Modules list](/images/First-Time-Setup/image-1.png)
 
-## Use case 4: Groundstation mode
+For the module's web setup and aircraft selection, see
+[GATAS Connect module](/gatas-connect/).
 
-In groundstation mode, GATAS is installed at an airfield and acts as a stationary transmitter. It receives traffic data via gatasConnect (typically MLAT data) over Wi-Fi and rebroadcasts it over ADS-L O-Band for up to 10 aircraft in the vicinity.
+## Choose how the EFB receives data
 
-### Regular airfield
+Use the connection supported by your EFB and device:
 
-At a regular airfield, the groundstation receives internet traffic data and transmits it over ADS-L so that nearby aircraft equipped with ADS-L receivers can benefit from this data.
+- **GATAS Connect app:** Connect the app to GATAS over Bluetooth. The app can
+  forward GDL90 data to a compatible EFB running on the same phone or tablet.
+  See [the app guide](/gatas-connect-app/).
+- **GATAS Wi-Fi:** Connect the EFB to the same network as GATAS, or to the
+  GATAS access point, when your EFB supports GDL90 over UDP. The access point
+  itself does not provide internet access. Check the
+  [GDL90 module settings](/modules/) if you need to configure the EFB's network
+  address.
+- **Bluetooth NMEA:** Use a Bluetooth NMEA connection if your EFB supports it
+  and that is the data format you need.
 
-```mermaid
-flowchart TB
-    ROUTER -->|🌐 Internet| GatasConnect
-    GATAS <-->|📶 Wi-Fi| ROUTER
+## Configure a fixed groundstation (optional)
 
-    GATAS -->|📡 868Mhz ADS-L O-Band| Aircraft1
-    GATAS -->|📡 868Mhz ADS-L O-Band| Aircraft2
+Groundstation mode is for a GATAS installed at a fixed site. It enables the
+groundstation behavior, including ADS-L uplink of nearby traffic. Configure the
+network first if the site will use internet-sourced traffic.
 
-    GatasConnect[fa:fa-server gatasConnect<br />MLAT Data]
-    GatasConnect@{ shape: procs }
+1. Open **Aircraft** and edit the aircraft profile used by the device.
+2. Enable **Ground Station**. The groundstation option and its
+   **Height above GATAS (m)** setting appear in the aircraft configuration.
+3. Set the height only when the stationary antenna or object is mounted above
+   the GATAS device. Enter that vertical difference in metres; it is not the
+   airfield elevation.
+4. Save the aircraft profile, then click **Flash** in the web interface to
+   store the configuration.
 
-    ROUTER[fa:fa-wifi Router / Hotspot]
-    ROUTER@{ shape: card }
+## Check the setup
 
-    GATAS[fa:fa-microchip GATAS<br />Groundstation Mode]
-    GATAS@{ shape: rounded}
+- Confirm the web interface reports **Connected** and that GATAS is on the
+  intended Wi-Fi network, or that its access point is available for a local
+  connection.
+- Confirm the **GatasConnect** module is enabled. If you chose the direct UDP
+  route, confirm **GatasConnectUDP** is enabled too.
+- Connect the EFB using the selected Bluetooth or Wi-Fi data path and confirm
+  that it receives GATAS data.
 
-    Aircraft1[fa:fa-plane Aircraft with ADS-L]
-    Aircraft1@{ shape: card }
-    Aircraft2[fa:fa-plane Aircraft with ADS-L]
-    Aircraft2@{ shape: card }
-```
-
-### Setup
-
-1) Connect GATAS to a Wi-Fi network with internet access under *Client Configuration* in the WIFI Service.
-
-2) Enable the gatasConnect module and configure it with a pincode.
-
-3) Enable groundstation mode.
-
-![Groundstation mode configuration](/images/First-Time-Setup/groundstation.png)
-
-### Glider field
-
-For glider fields, the groundstation works the same way but adds an important safety feature: you can configure an *altitude* to indicate the operating height of the glider field. This broadcasts a warning to surrounding traffic that a glider field is active at that location and altitude. This will be send over all enabled Procols (FANET/OGN/FLARM and ADS-L)
-
-```mermaid
-flowchart TB
-    ROUTER -->|🌐 Internet| GatasConnect
-    GATAS <-->|📶 Wi-Fi| ROUTER
-
-    GATAS -->|📡 868Mhz ADS-L O-Band| Aircraft1
-    GATAS -->|📡 868Mhz ADS-L O-Band| Aircraft2
-    GATAS -->|📡 868Mhz FLARM M-Band| Aircraft3
-
-    GatasConnect[fa:fa-server gatasConnect<br />MLAT Data]
-    GatasConnect@{ shape: procs }
-
-    ROUTER[fa:fa-wifi Router / Hotspot]
-    ROUTER@{ shape: card }
-
-    GATAS[fa:fa-microchip GATAS<br />Groundstation Mode<br />Glider Field Altitude Set]
-    GATAS@{ shape: rounded}
-
-    Aircraft1[fa:fa-plane Aircraft with ADS-L]
-    Aircraft1@{ shape: card }
-    Aircraft2[fa:fa-plane Aircraft with ADS-L]
-    Aircraft2@{ shape: card }
-    Aircraft3[fa:fa-plane Aircraft with FLARM]
-    Aircraft3@{ shape: card }
-```
-
-### Setup
-
-1) Follow the same setup steps as for a regular airfield groundstation.
-
-2) Configure the glider field altitude to indicate the operating height.
-
-![Glider field groundstation configuration](/images/First-Time-Setup/groundstation-glider.png)
-
-> **Tip**
->
-> Setting the altitude broadcasts a warning to surrounding traffic that a glider field is active, helping pilots avoid the area or exercise extra caution.
+For a hardware pressure sensor, continue with [Connect a BMP280](/bmp280/).

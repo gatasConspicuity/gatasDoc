@@ -1,68 +1,74 @@
-# FAQ
+# Frequently asked questions
 
 ## What is GATAS?
-GATAS is a conspicuity device for General Aviation. It can send and receive on various protocols like FLARM, ADS-L, OGN and was developed by R. van Twisk.
 
-## What is the standard username and password of the hotspot of GATAS?
-**SSID**: `GATAS`  
-**Password**: `12345678`  
-**IP**: [http://192.168.1.1](http://192.168.1.1)
+GATAS is an open-source conspicuity device for general aviation. It can
+receive and transmit supported radio protocols and forward traffic to
+compatible electronic flight bags (EFBs). GATAS Connect can add traffic from
+internet sources when a network path is available.
 
-## What is the IP address of GATAS when connected to my WIFI network or Hotspot?
-There are two ways to find out the IP address of GATAS.
+## How do I open the web interface?
 
-- Connect a serial terminal like [https://webserial.io/](https://webserial.io/) The IP address is logged when GATAS starts up.
-- When you did setup GATAS Connect with your pincode, the current IP address is shown on the web interface at [https://gatas.vantwisk.nl](https://gatas.vantwisk.nl) after entering your pincode and GATAS has a GPS Fix and you allow your browser to lookup its position. This works best on a mobile phone, however it also worked with my Local Browser on my Computer.
+When connected to the GATAS access point, open `http://192.168.1.1`. The
+default access point name is `GATAS` and the default password is `12345678`.
+If GATAS is on your local Wi-Fi network, try `http://gatas.local` or find its
+address in your router's connected-device list.
 
-## I have connected to the LED, what does the flash pattern mean?
-The LED indicates **two independent states**:
+For setup steps, see [First-time setup](/first-time-setup/).
 
-1. **Flash interval** → GPS status  
-2. **Number of flashes per interval** → Wi-Fi status  
+## How do I find GATAS's address on my Wi-Fi network?
 
-**Flash Interval (GPS Status)**
+Try `http://gatas.local` first. If that does not work, check the router's
+connected-device list or the device's startup messages in a serial terminal.
+Addresses assigned by a router can change, so use the current address shown by
+the router.
 
-- **Flashes every 1 second** → GPS fix obtained
-- **Flashes every 3 seconds** → No GPS fix yet (GATAS is still searching for GPS)
+## What does the status LED pattern mean?
 
-**Number of Flashes (Wi-Fi Status)**
+The pattern combines GPS and Wi-Fi status:
 
-- **1 flash** → GATAS is connected to an external Wi-Fi access point or hotspot
-- **2 flashes** → GATAS is operating as a Wi-Fi access point
-- **3 flashes** → GATAS has no Wi-Fi connection and is actively scanning for networks
+- A repeating pattern about once per second indicates a GPS fix; a slower
+  pattern indicates that a fix has not been obtained.
+- One short flash indicates a Wi-Fi client connection.
+- Two short flashes indicate that GATAS is running as an access point.
+- Three short flashes indicate that Wi-Fi is not connected while GATAS scans
+  for networks.
 
-**Examples**
+The same Wi-Fi pattern repeats more slowly while GPS has no fix.
 
-- **Two flashes every second** → GPS fix obtained, GATAS is acting as a Wi-Fi access point
-- **Three flashes every 3 seconds** → No GPS fix, GATAS is scanning for Wi-Fi networks
+## What is DDB?
 
-## What is DDB, should I enable this in gatas Connect?
-DDB is an [online database](https://ddb.glidernet.org) of hexcode to callsign managed by the OGN network. Enabling it will allow GATAS to fetch callsign information for aircraft received over radio protocols where the protocol does not carry any callsign information. This allow you, the user to see the callsign of the aircraft in the EFB.
+DDB is the [OGN aircraft database](https://ddb.glidernet.org/). When enabled in
+**AircraftTracker**, GATAS can use it to look up callsigns for some aircraft
+that do not broadcast one in their radio protocol. The database may be
+incomplete or out of date, so treat returned registrations as an aid to
+identification, not a verified identity.
 
-> [!WARNING]
-> **DDB Accuracy**
-> The DDB is not always up-to-date and thus not always correct. Leave it off if you only care about if a aircraft is in range, not what the exact registration is.
+## Why does GATAS not start its access point when my phone hotspot is off?
 
-## After I turn off my mobile hotspot, GATAS does not create its own hotspot. Why?
-GATAS always tries to connect to any known or available Wi-Fi network first.
-If the current connection drops, it will automatically and seamlessly try other networks from its list. During this process, it will not start its own hotspot.
-GATAS will only create its own hotspot if it has never been able to connect to any Wi-Fi network at all. 
-This behavior is intentional. It allows time to restore your phone’s hotspot (for example, by connecting a power bank when the phone battery dies). Once your phone is back online, GATAS will automatically reconnect to it.
+GATAS tries its configured Wi-Fi networks and may retry or scan before it
+switches to access point mode. Restore the hotspot and allow GATAS time to
+reconnect. If you need the access point immediately, use **Start access point**
+under **Actions** in the web interface.
 
-## My iPhone functions as a hotspot and I want to use another iPad with ForeFlight.
-This is unfortunately not possible, iPhone creates a hotspot with network isolation. This means that unfortunately we cannot provide GDL90 data to another device connected to the hotspot. However, if the other software supports Bluetooth BLE, you can use that to provide NMEA data to your EFB, SkyDemon allows you to do this, ForeFlight does not.
+## Can an iPhone hotspot connect GATAS to a separate EFB device?
 
-## I use a Mobile Router, and my EFB on my IPAD does not receive GDL90 data
-The most likely reason is that your EFB is not ForeFlight. if you use EasyVFR or SkyDemon, then these EFB's don't advertise
-themselves like ForeFlight would do. That means, with ForeFlight we use the extended GDL90 spec, and we receive the IP of the EFB.
-With SkyDemon or EasyVFR you unfortunately need to manually configure the IP of the EFB.
-You can do this in the gdlOverUDP module. Simply fill in the IP address if the tablet/phone your RUN the EFB on.
-You can configure up to 2 additional EFB's for GDL90 traffic.
-In the below example, I also run a EFB on IP 192.168.178.191, and GATAS is more than happy to send GDL90 data to that IP.
-![GDL Over UDP Configuration](/images/FAQ/image.png)
+An iPhone hotspot may isolate connected devices, so a separate iPad or EFB may
+not receive GDL90 from GATAS over that hotspot. Use a mobile router, or use
+Bluetooth if your EFB supports the data format GATAS provides. The GATAS
+Connect app can also forward GDL90 to a compatible EFB running on the same
+phone or tablet. See [GATAS Connect app](/gatas-connect-app/).
 
-## What are the big and small dots I am seeing at some of the protocols?
-The big and small dots help me to understand on what frequency GATAS did receive a package for that protocol.
-The sending and reception of some radio protocols need to adhere to a specific timings and frequencies, logging and showing this allows us to validate if GATAS is working as expected.
-Every big dot is a received package, every small dot means nothing was received yet.
-![Big and Small dots](/images/FAQ/image-1.png)
+## Why does my EFB not receive GDL90 over Wi-Fi?
+
+Check that **Gdl90Service** and **GDLoverUDP** are enabled. ForeFlight can be
+discovered automatically. Other EFBs may need their IP address configured in
+**GDLoverUDP**. Make sure the EFB and GATAS are on a network that permits UDP
+traffic between them. See [All modules](/modules/) for the output modules.
+
+## What do the large and small dots in the protocol monitor mean?
+
+The dots show radio activity for the protocol timing slots: a large dot marks
+a received packet, and a small dot marks a slot where no packet was received.
+They help inspect reception; they do not by themselves confirm that every
+radio or transmission setting is correct.

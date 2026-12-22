@@ -794,3 +794,112 @@ kbd {
     transition-duration: 0.01ms !important;
   }
 }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --gatas-navy: #091a2b;
+    --gatas-navy-soft: #10283d;
+    --gatas-blue: #5bbaf0;
+    --gatas-sky: #80d0ff;
+    --surface: #101923;
+    --surface-soft: #16222e;
+    --text: #dce5ed;
+    --muted: #a4b2c0;
+    --border: #344555;
+  }
+
+  html,
+  body {
+    background: var(--surface);
+  }
+
+  a {
+    color: #75c9f5;
+  }
+
+  .skip-link {
+    background: #e5edf4;
+    color: #10283d;
+  }
+
+  .search-results {
+    background: #192633;
+  }
+
+  .search-results a {
+    border-bottom-color: #2b3a48;
+    color: var(--text);
+  }
+
+  .search-results a:hover,
+  .search-results a:focus {
+    background: #20394c;
+  }
+
+  .nav-group h2 {
+    color: #9aa8b6;
+  }
+
+  .nav-group a {
+    color: #c1ccd6;
+  }
+
+  .nav-group a:hover {
+    background: #203345;
+    color: #f0f5f8;
+  }
+
+  .nav-group a[aria-current='page'] {
+    background: #18364c;
+    color: #80d0ff;
+  }
+
+  .article h1,
+  .article h2,
+  .article h3,
+  .article h4 {
+    color: #e9f0f6;
+  }
+
+  .article h2 {
+    border-top-color: #2b3b4a;
+  }
+
+  .article > p:first-of-type:not(.eyebrow) {
+    color: #b4c0cb;
+  }
+
+  .article strong {
+    color: #edf3f7;
+  }
+
+  .article blockquote {
+    border-color: #31516a;
+    background: #142a3a;
+    color: #c3d0db;
+  }
+
+  .article :not(pre) > code {
+    border-color: #364958;
+    background: #1b2a36;
+    color: #ff9fbb;
+  }
+
+  .flowchart {
+    background:
+      linear-gradient(rgb(91 186 240 / 5%) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(91 186 240 / 5%) 1px, transparent 1px),
+      #14212d;
+  }
+
+  .article th {
+    background: #20303e;
+    color: #e2ebf2;
+  }
+
+  .page-pagination a:hover {
+    border-color: #527b96;
+    background: #192b3a;
+  }
+}

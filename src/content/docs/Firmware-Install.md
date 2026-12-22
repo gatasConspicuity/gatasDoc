@@ -1,60 +1,35 @@
-# First Time Firmware Installation Guide
+# Install firmware
 
-This guide provides step-by-step instructions for installing firmware on a Raspberry Pico using the `gatas-rpxxxx.uf2` file.
+Use this guide to flash GATAS firmware onto a Raspberry Pi Pico W (RP2040) or
+Pico 2 W (RP2350) for the first time. You need the matching `.uf2` firmware
+file and a USB cable that carries data.
 
----
+## Download the correct firmware
 
-## Step-by-Step Instructions
+1. Open the [latest GATAS firmware release](https://github.com/rvt/openace/releases/latest).
+2. Download the file for your board:
+   - Pico W: `GATAS_rp2040.uf2`
+   - Pico 2 W: `GATAS_rp2350-arm-s.uf2`
+3. Keep the downloaded file somewhere easy to find.
 
-### 1. Download the Firmware File
-- Visit the [GATAS Releases page](https://github.com/rvt/openace/releases/latest) to download the appropriate firmware file (`gatas-rpxxxx.uf2`).
-- Ensure you download the correct version for your Raspberry Pico model:
-  - **RP2040** or **RP2350**.
+## Flash the Pico
 
-### 2. Prepare the Raspberry Pico
-1. **Hold down the BOOTSEL button** on your Raspberry Pico.
-2. While holding the BOOTSEL button, **connect the Pico to your computer** using a USB cable.
-3. Release the BOOTSEL button once connected.
+1. Disconnect the Pico from USB.
+2. Press and hold **BOOTSEL** on the Pico, then connect it to your computer
+   with the USB cable.
+3. Release **BOOTSEL** after the `RPI-RP2` drive appears.
+4. Copy the matching `.uf2` file onto the `RPI-RP2` drive. Do not open or
+   rename the file.
+5. Wait for the Pico to restart. The drive disappears when flashing is
+   complete.
 
-![PICO BootSel](/images/Pico-bootsel.png)
+![Holding BOOTSEL while connecting a Pico to USB](/images/Pico-bootsel.png)
 
-### 3. Access USB Mass Storage Mode
-- The Pico will appear as a **USB mass storage device** on your computer:
-  - On **Windows**, it will appear as a removable drive.
-  - On **macOS** and **Linux**, it will appear as an external drive labeled `RPI-RP2`.
+## Verify the installation
 
-### 4. Flash the Firmware
-1. Open the `RPI-RP2` drive on your computer.
-2. **Drag and drop** or **copy and paste** the `gatas-rpxxxx.uf2` file into the Pico's drive.
-   - Do **not** attempt to open or modify the `.uf2` file.
+After the Pico restarts, open the GATAS Wi-Fi network or connect GATAS to a
+configured Wi-Fi network, then open the web interface. Follow
+[First-time setup](/first-time-setup/) to configure the device.
 
-### 5. Automatic Reboot
-- Once the file is copied, the Pico will **automatically reboot** and begin running the new firmware.
-- The Pico will disappear from your list of drives, indicating the flashing process is complete.
-
-### 6. Verify Installation
-- After rebooting, the Pico will start running the newly installed firmware.
-- A **green LED** on the Pico will flash once per second, confirming successful installation.
-
----
-
-## Troubleshooting
-
-### Common Issues
-- **Pico does not appear as a USB drive**:
-  - Ensure you are holding the BOOTSEL button while connecting the Pico to your computer.
-  - Use a different USB cable (some cables only provide power and do not support data transfer).
-
----
-
-## Summary of Steps
-1. Download the `gatas-rpxxxx.uf2` file from the [GATAS Releases page](https://github.com/rvt/OpenAce/releases/latest).
-2. Hold down the BOOTSEL button and connect the Pico to your computer.
-3. Release the BOOTSEL button once connected.
-4. Copy the `gatas-rpxxxx.uf2` file to the Pico's mass storage drive.
-5. The Pico will reboot automatically and run the new firmware.
-6. Verify the installation by checking the green flashing LED.
-
----
-
-For additional support, join the [GATAS Discord Community](https://discord.gg/J6mXTcWndS).
+If the `RPI-RP2` drive does not appear, try a known data-capable USB cable and
+repeat the steps. Some USB cables provide power only.

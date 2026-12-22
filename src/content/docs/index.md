@@ -1,75 +1,56 @@
-# GATAS Conspicuity Device
+# GATAS traffic awareness
 
-> **Disclaimer**
->
->   **Use at Your Own Risk**      
->   GATAS is provided "as is," without any warranties.  
->   By downloading or using this device, you acknowledge that you do so at your own risk.  
->   The creators are not liable for any damages or issues resulting from its use.  
->   GATAS is intended for General Aviation only and should not be relied upon as the sole source of traffic or navigation information.  
->   Users are responsible for ensuring compliance with local aviation regulations.
->
-The GATAS Conspicuity device is designed for General Aviation pilots flying in areas where multiple protocols, such as OGN, Flarm, ADS-L, and FANET, are used. It can transmit and receive multiple protocols simultaneously (excluding sending ADS-B) using one or more transceiver modules. All received traffic is sent to your Electronic Flight Bag (EFB), such as SkyDemon, via the GLD90 protocol.
+GATAS is a configurable traffic-awareness system for general aviation. It combines radio hardware
+and firmware to receive nearby aircraft, transmit supported conspicuity protocols, and share traffic
+with an electronic flight bag (EFB). You can build a GATAS device, install its firmware, and use the
+free GATAS Connect companion app on Android or iPhone.
 
-The device is built around the Raspberry Pi Pico 2040 and can be configured with a custom PCB that supports either two transceivers or a simpler configuration with one. In both setups, it can send and receive all protocols using time-sharing technology. The device can store configurations for multiple aircraft, which can be selected through an easy-to-use web interface.
+## Hardware and firmware
 
-Powered by a Li-Ion battery, the device includes a PCB with a USB-C charger. The estimated battery life is between 4 and 6 hours, though this is subject to further testing.
+GATAS firmware runs on Raspberry Pi RP2040 and RP2350 boards. The radio hardware determines which
+protocols a build can use: supported configurations transmit and receive OGN, FLARM, ADS-L, and
+FANET. GATAS Pulse is a single-transceiver build; other supported designs can use multiple radios.
 
-### Pulse Version
+ADS-B is receive-only. A compatible 1090 MHz LR2021 radio can receive it directly. GATAS can also
+receive additional ADS-B traffic through GATAS Connect when the device or phone has internet access.
+A Dump1090 TCP input is available for development and testing. GATAS does not transmit ADS-B.
 
+The OpenAce firmware is open source. It provides the device web interface, aircraft profiles, radio
+scheduling, and data output. It can send traffic to compatible EFBs over GDL90 on Wi-Fi or
+Bluetooth, or NMEA over Bluetooth or TCP on Wi-Fi. An optional BMP280 or BMP580 pressure sensor
+supplies measured pressure altitude for reports that support it. Nearby ADS-B reports can also
+provide a pressure-altitude estimate when suitable data is available.
 
-- ![Plane Pulse](/images/gatas-Pulse/1.png)
-- ![Pulse materials](/images/gatas-Pulse/2.png)
+## GATAS Connect app
 
-[Build Instructions for GATAS Pulse](/pulse-builder-guide/)
+The GATAS Connect app is currently free for [Android (APK releases)](https://github.com/gatasConspicuity/gatasConnectApp/releases)
+and [iPhone (public TestFlight beta)](https://testflight.apple.com/join/W2fBwwsR). It connects to
+GATAS over Bluetooth, shows traffic radar and METAR weather, and can forward GDL90 to an EFB
+running on the same phone or tablet. When the phone has internet access, the app can relay
+additional traffic to GATAS.
 
----
+- ![GATAS Connect device overview on iPhone](/images/gatas-connect-app/overview.png)
+- ![GATAS Connect traffic radar on iPhone](/images/gatas-connect-app/radar.png)
 
-### Full Version
+These simulator screenshots use synthetic demonstration data, not live traffic or weather. See the
+[app guide](/gatas-connect-app/) for platform requirements, downloads, and setup details.
 
-- ![OpenScad View (Open)](/images/gatas-plane.png)
-- ![kiCAD PCB View (Open)](/images/kicadpcb.jpg)
+## Start here
 
-The PCB measures approximately 8x9 cm.
+- [Build GATAS Pulse](/pulse-builder-guide/) for parts, assembly, and wiring.
+- [Install firmware](/firmware-install/) on a Pico for the first time.
+- [First-time setup](/first-time-setup/) to connect Wi-Fi, an EFB, and optional GATAS Connect traffic.
+- [Connect a BMP280](/bmp280/) for onboard pressure-altitude measurements.
+- [Update firmware](/update-firmware/) on a device that is already running.
 
----
+## Learn more
 
-## External Libraries and Frameworks Used
+- [GATAS Connect firmware module](/gatas-connect/) and the
+  [GATAS Connect mobile app](/gatas-connect-app/)
+- [All modules explained](/modules/)
+- [Frequently asked questions](/faq/)
+- [For developers](/developers/)
 
-Most libraries are used "as-is." Some of them have been slightly modified for performance, compatibility, or other reasons.
-
-1. **Raspberry Pi Pico SDK**  
-   [https://github.com/raspberrypi/pico-sdk](https://github.com/raspberrypi/pico-sdk)
-2. **FreeRTOS**  
-   GATAS uses tasks and timers, avoids loops, and runs in multi-core SMP mode.  
-   [https://www.freertos.org](https://www.freertos.org)
-3. **LWiP**  
-   A powerful yet sometimes confusing TCP/IP protocol suite.  
-   [https://savannah.nongnu.org/projects/lwip/](https://savannah.nongnu.org/projects/lwip/)
-4. **ArduinoJSON**  
-   Used for loading and storing configuration.  
-   [https://arduinojson.org](https://arduinojson.org)
-5. **ETL (Embedded Template Library)**  
-   A robust library written by John Wellbelove.  
-   [https://www.etlcpp.com](https://www.etlcpp.com)
-6. **libcrc**  
-   [https://github.com/lammertb/libcrc](https://github.com/lammertb/libcrc)
-7. **minnmea**  
-   Used for parsing NMEA sentences.  
-   [https://github.com/kosma/minmea/](https://github.com/kosma/minmea/)
-8. **Catch2**  
-   A modern unit testing framework.  
-   [https://github.com/catchorg/Catch2](https://github.com/catchorg/Catch2)
-
-
-> **Info**
->
->   **GATAS is an ongoing project** that is continuously being developed and improved.  
->   As a result, features, functionality, and performance may be updated or modified at any time without prior notice.  
->   We value feedback and collaboration!  
->   If you have any questions, suggestions, or concerns, feel free to reach out.  
->   Your input helps us improve the project and ensure it meets the needs of the community.
->
-If you require further assistance or have specific questions about the GATAS PULSE firmware, soldering process, or case design, please refer to the project's GitHub repository or contact the maintainers directly.
-
----
+GATAS is an additional traffic-awareness aid. It is not a replacement for certified navigation
+equipment, visual lookout, or other required sources of flight information. Follow local aviation
+rules and your equipment's approved operating guidance.
