@@ -24,7 +24,7 @@ part description and board revision before ordering.
 | Optional terminal blocks, GPS antenna, LED and resistor | Refer to the build images and wiring diagram. |
 
 See the [example component links and photos](/images/gatas-Pulse/2.png) and
-[GATAS source repository](https://github.com/rvt/openace) for current build
+[GATAS source repository](https://github.com/gatasConspicuity/gatas) for current build
 files. Prices and stock change, so this guide does not list prices.
 
 You will also need a soldering iron, solder, wire cutters, small wires,
@@ -35,7 +35,7 @@ filament suitable for the expected temperature.
 ## 1. Prepare the case
 
 Get the current case files from the
-[firmware repository's enclosure directory](https://github.com/rvt/openace/tree/main/enclosure).
+[firmware repository's enclosure directory](https://github.com/gatasConspicuity/gatas/tree/main/enclosure).
 Open the provided model or mesh in your slicer and check that it matches the
 hardware revision you are assembling. Print the case parts and clean up any
 material that would prevent the boards, charger, switch, or connectors from
@@ -88,10 +88,11 @@ to configure the GPS module for the matching hardware setup.
 1. Follow [Install firmware](/firmware-install/) for the Pico model you built.
 2. Connect to GATAS and complete [First-time setup](/first-time-setup/).
 3. Confirm that the GPS gets a fix and that the web interface reports the
-   expected modules. If a BMP280 is fitted, follow the
+   expected modules. The Waveshare L76B GPS uses the **Quectel76** module
+   (called **L76B** on older firmware). If a BMP280 is fitted, follow the
    [BMP280 wiring guide](/bmp280/).
 
 Keep the battery according to the cell manufacturer's storage and charging
 guidance. For additional help, use the
-[GATAS repository](https://github.com/rvt/openace) or the
+[GATAS repository](https://github.com/gatasConspicuity/gatas) or the
 [GATAS Discord community](https://discord.gg/J6mXTcWndS).

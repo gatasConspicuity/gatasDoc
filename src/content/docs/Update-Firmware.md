@@ -13,7 +13,7 @@ Pico's **microcontroller USB port**.
 
 ## Download the matching release
 
-1. Open the [latest GATAS firmware release](https://github.com/rvt/openace/releases/latest).
+1. Open the [latest GATAS firmware release](https://github.com/gatasConspicuity/gatas/releases/latest).
 2. Download the file for your Pico:
    - Pico W (RP2040): `GATAS_rp2040.uf2`
    - Pico 2 W (RP2350): `GATAS_rp2350-arm-s.uf2`

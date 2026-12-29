@@ -2,7 +2,7 @@
 
 This guide covers the firmware source, a reproducible Docker build, and the
 next steps for flashing and debugging. See the
-[GATAS firmware repository](https://github.com/rvt/openace) for the source,
+[GATAS firmware repository](https://github.com/gatasConspicuity/gatas) for the source,
 release notes, CI workflow, and detailed project instructions.
 
 ## Get the source
@@ -10,8 +10,8 @@ release notes, CI workflow, and detailed project instructions.
 Clone the repository with its submodules:
 
 ```sh
-git clone --recurse-submodules https://github.com/rvt/openace.git
-cd openace/src
+git clone --recurse-submodules https://github.com/gatasConspicuity/gatas.git
+cd gatas/src
 ```
 
 ## Build with Docker
@@ -50,7 +50,7 @@ specified by the repository's Dockerfile and workflow. Set `PICO_SDK_PATH` and
 board targets and build options.
 
 The firmware repository keeps desktop tests under `testing/` and module tests
-with the source. Start with [the testing index](https://github.com/rvt/openace/blob/main/testing/README.md)
+with the source. Start with [the testing index](https://github.com/gatasConspicuity/gatas/blob/main/testing/README.md)
 and the repository's CI workflow for available checks.
 
 ## Debug the device

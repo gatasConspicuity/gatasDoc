@@ -26,7 +26,7 @@ See [First-time setup](/first-time-setup/) and
 | Module | What it does | When to use it |
 | --- | --- | --- |
 | `GpsDecoder` | Parses GPS data and publishes ownship position and timing. | Required for GPS-based position. |
-| `L76B` | Supports the Waveshare L76B GPS module used in GATAS Pulse. | Enable for a Pulse build with this GPS. |
+| `Quectel76` | Supports the Waveshare L76B GPS module used in GATAS Pulse. | Enable for a Pulse build with this GPS. Older firmware called this module `L76B`. |
 | `UbloxM8N` | Supports the u-blox M8N GPS module. | Enable for hardware using this GPS. Do not enable both GPS hardware modules unless your build is designed for it. |
 | `StaticGPS` | Supplies a configured fixed position for a stationary installation. | Use only when the device has no GPS receiver and is installed at a fixed location. |
 | `AircraftTracker` | Tracks received aircraft and maintains their reported positions. | Core traffic processing. Its configuration includes optional DDB lookups and display settings. |
@@ -56,9 +56,9 @@ for the single-radio build.
 | `AirConnect` | Sends NMEA data over TCP. | Listens on port `2000`. |
 | `Gdl90Service` | Builds GDL90 traffic messages. | Enable with `GDLoverUDP` for network output. |
 | `GDLoverUDP` | Sends GDL90 messages over UDP. | ForeFlight clients can be discovered automatically; other clients may need a configured address. |
-| `SerialADSB` | Receives ADS-B messages from supported serial hardware. | Requires `ADSBDecoder`. |
+| `SerialADSB` | Receives ADS-B messages from supported serial hardware. | Requires `ADSBDecoder`; hidden from the normal Modules list. |
 | `Dump1090Client` | Receives ADS-B messages from a Dump1090 service. | Requires `ADSBDecoder` and a reachable Dump1090 server. |
-| `ADSBDecoder` | Decodes ADS-B messages supplied by an input module. | Enable when using a supported ADS-B input source. |
+| `ADSBDecoder` | Decodes ADS-B messages from a supported input, including an LR2021 with 1090 MHz reception. | Enable when using a supported ADS-B input source. |
 
 For network EFB output, configure the destination in **GDLoverUDP** if it is
 not discovered automatically. See [First-time setup](/first-time-setup/) for

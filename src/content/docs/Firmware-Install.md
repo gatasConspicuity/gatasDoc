@@ -6,7 +6,7 @@ file and a USB cable that carries data.
 
 ## Download the correct firmware
 
-1. Open the [latest GATAS firmware release](https://github.com/rvt/openace/releases/latest).
+1. Open the [latest GATAS firmware release](https://github.com/gatasConspicuity/gatas/releases/latest).
 2. Download the file for your board:
    - Pico W: `GATAS_rp2040.uf2`
    - Pico 2 W: `GATAS_rp2350-arm-s.uf2`
